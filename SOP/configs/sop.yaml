@@ -1,0 +1,56 @@
+seed: 42
+runtime:
+  reference_gpu: NVIDIA A100 80GB
+  reference_gpu_count: 4
+  reference_os: Ubuntu 22.04
+backbone:
+  name: Qwen/Qwen2.5-7B-Instruct
+  revision: null
+  temperature: 0.7
+  top_p: 0.95
+  max_new_tokens: 2048
+  max_input_tokens: 4096
+  dtype: bfloat16
+  device_map: auto
+policy:
+  hidden_dim: 256
+  incidence_layers: 2
+  semantic_dim: 64
+ppo:
+  learning_rate: 0.0003
+  rollout_size: 2048
+  minibatch_size: 256
+  epochs: 4
+  clip: 0.2
+  gamma: 1.0
+  gae_lambda: 0.95
+  entropy_coef: 0.01
+  value_coef: 0.5
+  max_grad_norm: 0.5
+planning:
+  max_plans_per_discovery: 4
+  proposal_limits:
+    discover: 16
+    merge: 16
+    split: 16
+    resolve: 16
+    commit: 16
+resources:
+  budget: 32.0
+  alpha: 1.0
+  beta: 1.0
+  eta: 0.1
+  n_ref: 4096
+  m_ref: 10
+  time_ref: 60.0
+  output_weight: 1.0
+  episode_seconds: 900
+  host_memory_gb: 16
+  preparation_limit: 0.15
+  inference_limit: 0.15
+  maintenance_limit: 0.15
+  discovery_seconds: 90
+  tool_seconds: 60
+  commit_seconds: 120
+  max_tool_calls: 10
+  guard_seconds: 0.005

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shared-obligation-planning"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.2", "PyYAML>=6", "jsonschema>=4.20", "numpy>=1.24"]
+
+[project.optional-dependencies]
+backbone = ["transformers>=4.45,<5", "accelerate>=0.34"]
+test = ["pytest>=8"]
+
+[project.scripts]
+sop = "sop.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sop*"]
